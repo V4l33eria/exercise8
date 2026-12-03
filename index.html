@@ -21,19 +21,17 @@
     </header>
 
     <main class="main">
-
-    
         <!-- PERFIL -->
         <section class="top">
             <div class="top__container">
                 <div class="top__left">
-                    <img src="./images/portada.png" alt="Foto de perfil de gmmtv" class="top__image">
+                    <img src="./images/portada.png" alt="Foto de perfil de gmmtv" class="top__image User-info__avatar">
                 </div>
                 <div class="top__middle">
                     <div class="top__user-info">
                         <div class="top__user-name" id="top__user-name">
                             <h1>
-                                GMMTV_official
+                                <span class="User-info__name">GMMTV_official</span>
                                 <span class="verified-badge" title="Cuenta verificada">
                                     <svg viewBox="0 0 24 24" width="18" height="18">
                                         <path fill="currentColor" d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-1.9 14.7l-3.8-3.8 1.4-1.4 2.4 2.4 5.2-5.2 1.4 1.4-6.6 6.6z"/>
@@ -41,7 +39,7 @@
                                 </span>
                             </h1>
                         </div>
-                        <div class="top__user-description" id="top__user-description">Official GMMTV</div>
+                        <div class="top__user-description User-info__description" id="top__user-description">Official GMMTV</div>
 
                         <!-- ESTADÍSTICAS -->
                         <div class="stats">
@@ -59,7 +57,7 @@
                             </div>
                         </div>
 
-                        <button type="button" class="user-info__button">Editar Usuario</button>
+                        <button type="button" class="user-info__button user-info__button_edit">Editar Usuario</button>
                     </div>
                 </div>
                 <div class="top__right">
@@ -69,7 +67,6 @@
 
             <!-- HISTORIAS DESTACADAS -->
             <div class="highlights">
-                <!-- Botón 'Nuevo' movido al inicio -->
                 <div class="highlights__item">
                     <div class="highlights__circle highlights__circle--add">
                         <span class="highlights__plus">+</span>
@@ -110,6 +107,7 @@
         </section>
 
         <section class="content">
+            <p class="content__status" role="status"></p>
             <div class="container"></div>
         </section>
 
@@ -121,9 +119,13 @@
                 <div class="popup__content">
                     <form action="" class="form">
                         <label for="form__name">Nombre</label>
-                        <input type="text" class="form__name" name="name" id="form__name">
+                        <input type="text" class="form__name" name="name" id="form__name" required minlength="2" maxlength="40">
                         <label for="form__description">Description</label>
-                        <input type="text" class="form__description" name="description" id="form__description">
+                        <input type="text" class="form__description" name="description" id="form__description" required minlength="2" maxlength="150">
+                        <label for="form__avatar">Foto de perfil (enlace, opcional)</label>
+                        <input type="text" class="form__avatar" name="avatar" id="form__avatar" data-type="image-url" placeholder="https://...">
+                        <label for="form__avatar-file">O sube una imagen (opcional)</label>
+                        <input type="file" class="form__avatar-file" name="avatarFile" id="form__avatar-file" accept="image/*" data-max-mb="5">
                         <br>
                         <button type="submit" class="form__button">Save</button>
                     </form>
@@ -131,7 +133,7 @@
             </div>
         </div>
 
-        <!-- Popup Agregar Post -->
+        <!-- Popup Agregar Post (CORREGIDO) -->
         <div class="popup popup_card">
             <div class="popup__container">
                 <div class="popup__title"><h1>Agregar Post</h1></div>
@@ -139,11 +141,14 @@
                 <div class="popup__content">
                     <form id="form-play" class="form">
                         <label for="form-player_title">Title</label>
-                        <input type="text" class="form-player_imput" name="title" id="form-player_title">
+                        <input type="text" class="form-player_imput" name="title" id="form-player_title" required minlength="2" maxlength="60">
+                        
                         <label for="form-player_link">Link</label>
-                        <input type="text" class="form-player_imput" name="link" id="form-player_link">
+                        <input type="text" class="form-player_imput" name="link" id="form-player_link" required data-type="image-url" placeholder="https://...">
+                        
                         <label for="form-player_description">Description</label>
-                        <input type="text" class="form-player_imput" name="description" id="form-player_description">
+                        <input type="text" class="form-player_imput" name="description" id="form-player_description" required minlength="2" maxlength="200">
+                        
                         <button type="submit" class="form__button">Agregar</button>
                     </form>
                 </div>
@@ -171,7 +176,7 @@
                             <li class="popup__comments-empty">Sé el primer fan en comentar ✦</li>
                         </ul>
                         <form class="popup__comment-form" id="comment-form">
-                            <input type="text" class="popup__comment-input" placeholder="Escribe un comentario de fan...">
+                            <input type="text" class="popup__comment-input" name="comment" required maxlength="200" placeholder="Escribe un comentario de fan...">
                             <button type="submit" class="popup__comment-send">Enviar</button>
                         </form>
                     </div>
@@ -203,7 +208,6 @@
             <h2 class="card__title"></h2>
             <p class="card__description"></p>
 
-            <!-- Contador de likes (visible en hover) -->
             <div class="card__likes">
                 <svg class="card__likes-icon" viewBox="0 0 24 24">
                     <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
@@ -217,6 +221,11 @@
                         <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                     </svg>
                 </button>
+                <button type="button" class="card__button card__button_edit" aria-label="Editar">
+                    <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                    </svg>
+                </button>
                 <button type="button" class="card__button card__button_delete" aria-label="Eliminar">
                     <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
@@ -226,6 +235,7 @@
         </div>
     </template>
 
-    <script src="./scripts/script.js"></script>
+    <!-- SCRIPT PRINCIPAL CORREGIDO -->
+    <script type="module" src="./script.js"></script>
 </body>
 </html>

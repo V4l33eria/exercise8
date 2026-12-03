@@ -10,6 +10,7 @@
 @import url(../blocks/card.css);
 @import url(../blocks/card-container.css);
 @import url(../blocks/footer.css);
+@import url(../blocks/validation.css);
 
 :root {
   /* Paleta profesional Dark Slate */

@@ -1,0 +1,138 @@
+.form__error {
+  display: block;
+  min-height: 18px;
+  font-size: 12px;
+  color: var(--accent-red);
+}
+
+.form__input_invalid {
+  border-color: var(--accent-red) !important;
+}
+
+.form__button:disabled,
+.popup__comment-send:disabled,
+.card__button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.form__submit-error,
+.content__status {
+  margin: 8px 0;
+  font-size: 13px;
+  text-align: center;
+  color: var(--accent-red);
+}
+
+.form__submit-error:empty,
+.content__status:empty {
+  display: none;
+}
+
+.popup__comment-form .form__error {
+  order: 1;
+  flex-basis: 100%;
+}
+
+.popup__comment-form {
+  flex-wrap: wrap;
+}
+
+.top__image {
+  object-fit: cover;
+}
+
+/* El formulario de perfil es más alto que muchas pantallas: que tenga scroll */
+.popup__container:not(.popup__container_view) {
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+
+/* Compensa el espacio entre el campo y su mensaje de error */
+.form {
+  gap: 10px;
+}
+
+.form .form__error {
+  margin-top: -8px;
+}
+
+.form input {
+  min-width: 0;
+}
+
+.form__button:disabled:hover,
+.popup__comment-send:disabled:hover {
+  transform: none;
+}
+
+/* Textos largos sin espacios */
+.popup__comments-item,
+.popup__card-title,
+.popup__card-description,
+.top__user-name h1,
+.top__user-description {
+  overflow-wrap: anywhere;
+}
+
+.popup__comments-item {
+  font-size: 13px;
+}
+
+/* Tres botones (like, editar, eliminar) en tarjetas pequeñas */
+@media (max-width: 735px) {
+  .card__actions {
+    bottom: 10px;
+    gap: 6px;
+  }
+
+  .card__button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .card__icon {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+/* En pantallas táctiles no hay hover: los botones quedan siempre visibles */
+@media (hover: none) {
+  .card__actions {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+}
+
+/* Ver post en móvil: todo el contenido se alcanza con scroll */
+@media (max-width: 735px) {
+  .popup__container_view {
+    overflow-y: auto;
+  }
+
+  .popup__view-media,
+  .popup__view-info {
+    flex: 0 0 auto;
+  }
+
+  .popup__view-info {
+    overflow: visible;
+  }
+}
+
+.popup__comment-input {
+  min-width: 0;
+}
+
+@media (max-width: 735px) {
+  /* El botón de cerrar sigue visible al hacer scroll */
+  .popup__container_view .popup__close {
+    position: sticky;
+    top: 10px;
+    right: auto;
+    align-self: flex-end;
+    flex-shrink: 0;
+    margin: 10px 10px -48px 0;
+  }
+}
