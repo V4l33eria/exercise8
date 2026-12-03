@@ -4,21 +4,22 @@ export default class Api {
     this.userPath = userPath;
   }
 
-  _request(path, { method = 'GET', body } = {}) {
-    const options = { method };
+ _request(path, { method = 'GET', body } = {}) {
+  const options = { method };
 
-    if (body !== undefined) {
-      options.headers = { 'Content-Type': 'application/json' };
-      options.body = JSON.stringify(body);
-    }
-
-    return fetch(`${this.baseUrl}${path}`, options).then((res) => {
-      if (!res.ok) {
-        return Promise.reject(new Error(`Error: ${res.status}`));
-      }
-      return res.status === 204 ? null : res.json();
-    });
+  if (body !== undefined) {
+    // Sin header Content-Type: fetch envía el string como text/plain
+    // y el navegador lo trata como petición "simple" (sin preflight).
+    options.body = JSON.stringify(body);
   }
+
+  return fetch(`${this.baseUrl}${path}`, options).then((res) => {
+    if (!res.ok) {
+      return Promise.reject(new Error(`Error: ${res.status}`));
+    }
+    return res.status === 204 ? null : res.json();
+  });
+}
 
   // ----- Posts -----
   getCards() {
